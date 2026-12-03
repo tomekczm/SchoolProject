@@ -33,6 +33,7 @@ export async function loadSprites(game: KAPLAYCtx) {
         loadSpriteAsync(game, "Wooden_Planks", "sprites/Planks.png"),
         loadSpriteAsync(game, "Wall", "sprites/Wall.png"),
         loadSpriteAsync(game, "NPC_anim", "sprites/Kirk_walking-sheet.png", SPRITE_GENERAL_INFO),
+        loadSpriteAsync(game, "NPC_anim_vampire", "sprites/Vampire_but_cursed.png", SPRITE_GENERAL_INFO),
         loadSpriteAsync(game, "Blood", "sprites/BloodYes.png"),
         loadSpriteAsync(game, "Slot", "sprites/slot.png", { sliceX: 2 }),
         loadSpriteAsync(game, "Locker", "sprites/locker-sheet.png", { sliceX: 2 }),

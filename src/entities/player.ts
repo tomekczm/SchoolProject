@@ -55,16 +55,7 @@ export function addPlayer(context: Context) {
         }
     })
 
-    game.onUpdate(() => {
-        
-        const smoothing = 1 - Math.exp(-6 * game.dt());
-        const targetScale = player.hidden ? 5 : 2.5;
-        game.setCamScale(
-            game.getCamScale().lerp(game.vec2(targetScale, targetScale), smoothing)
-        );
-
-        if (player.hidden) return;
-
+    function handleMotion() {
         if(player.is("In_Dialogue")) return;
 
         //player.rotateTo(player.pos.angle(game.toWorld(game.mousePos())))
@@ -78,6 +69,19 @@ export function addPlayer(context: Context) {
 
         if(game.isKeyDown('shift')) motion = motion.scale(SHIFT_SPEED_MOVEMENT_MODIFIER)
         player.move(motion)
+    }
+
+    game.onUpdate(() => {
+        
+        const smoothing = 1 - Math.exp(-6 * game.dt());
+        const targetScale = player.hidden ? 5 : 2.5;
+        game.setCamScale(
+            game.getCamScale().lerp(game.vec2(targetScale, targetScale), smoothing)
+        );
+
+        if (player.hidden) return;
+
+        handleMotion()
         game.setCamPos(game.getCamPos().lerp(player.pos, 0.1))
     })
     return player

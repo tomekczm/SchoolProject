@@ -1,4 +1,4 @@
-import { GameObj } from "kaplay";
+import { GameObj, SpriteComp } from "kaplay";
 import { Context, game } from "../main";
 import { dressUpNpc, NpcOutfit } from "./npc";
 import { UIShake } from "../effects/UIShake";
@@ -9,7 +9,7 @@ export function onTargetKilled(npc: GameObj) {
 }
 
 // odliczanie czasu
-export function setTargetForGame(ctx: Context, npc: GameObj, outfit: NpcOutfit) {
+export function setTargetForGame(ctx: Context, npc: GameObj<SpriteComp>, outfit: NpcOutfit) {
     const background = ctx.game.add([
         ctx.game.rect(300,400),
         ctx.game.color(0,0,0),
@@ -18,7 +18,7 @@ export function setTargetForGame(ctx: Context, npc: GameObj, outfit: NpcOutfit) 
         ctx.game.pos(150, ctx.game.height() - 100),
     ])
     const Npc = background.add([
-        ctx.game.sprite("NPC_anim"),
+        ctx.game.sprite(npc.sprite),
         ctx.game.anchor("center"),
         ctx.game.fixed(),
         ctx.game.scale(5)

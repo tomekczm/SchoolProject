@@ -83,11 +83,17 @@ export function createNPC(context: Context) {
     let spoke = false;
     let number = 0;
 
+    let spriteName = "NPC_anim";
+
     function setPoints(newPunkty: Array<Vec2>) {
         punkty = newPunkty;
     }
     function setReaction(newReaction: string) {
         reaction = newReaction;
+    }
+
+    function setSprite(newSprite: string) {
+        spriteName = newSprite
     }
 
     function setType(newType: NpcType) {
@@ -99,7 +105,6 @@ export function createNPC(context: Context) {
     function setNpcDialogue(newDialogueComp: NpcDialogueComp) {
         customNpcDialogueComponent = newDialogueComp;
     }
-
 
     //tworzenie npc
     function create() {
@@ -125,7 +130,7 @@ export function createNPC(context: Context) {
             game.body(),
             game.color(),
             game.anchor("center"),
-            game.sprite("NPC_anim"),
+            game.sprite(spriteName),
             npcDialogueComponent,
             game.z(10),
             game.tile(),
@@ -135,7 +140,6 @@ export function createNPC(context: Context) {
             }),
             "NonUI",
             "NPC",
-
         ])
 
         npc.onHover(() => context.player.trigger("NpcHovered", npc))
@@ -444,7 +448,9 @@ export function createNPC(context: Context) {
         setOutfitToRandom,
         create,
         setReaction,
-        setNpcDialogue
+        setNpcDialogue,
+        setSprite,
+        
     };
     // dodajemy wampira ktory wyssa kfrew zabbije targeta, bedzie target vampir ktory musi wypic wino z cozsnkiem by umrzec
 }

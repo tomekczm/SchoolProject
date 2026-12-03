@@ -10,6 +10,7 @@ import { createTable } from "../entities/table";
 import { poison } from "../items/Poison";
 import { createKeyhintsHandler } from "./KeyHints";
 import { NpcDialogue, Response } from "../entities/NpcDialogue";
+import { vampireDialogue } from "../entities/VampireDialogue";
 
 export function testMap(context: Context) {
     const {game} = context;
@@ -82,7 +83,7 @@ export function testMap(context: Context) {
         new game.Vec2(500, 80),
     ])
     npc2.setOutfitToRandom()
-    npc2.setTarget(true)
+    npc2.setTarget(false)
     npc2.setType("Walker")
 
     knife.create(context, new game.Vec2(200, 200));
@@ -107,24 +108,25 @@ export function testMap(context: Context) {
     npc4.setTarget(false)
     npc4.setType("Drinker")
     npc4.setReaction("Runner")
-    npc4.create()
+    //npc4.create()
 
     const npc5 = createNPC(context);
     npc5.setPoints([
         new game.Vec2(99, 283),
         new game.Vec2(299, 283),
     ])
-    npc5.setOutfitToRandom()
-    npc5.setTarget(false)
+    //npc5.setOutfitToRandom()
+    npc5.setTarget(true)
     npc5.setType("Stander")
     npc5.setReaction("Runner")
+    npc5.setSprite("NPC_anim_vampire");
 
 
     createLocker(context, new game.Vec2(50, 300));
     createTable(context, new game.Vec2(600, 300), true);
 
 
-    const dialogues = ['I love this party!!!!!💀💀', 'Aint no party like this!!!', "Hi", "Do i know you?", "Ok", "Yon"]
+    const dialogues = ['鸿池东飞. 组算', 'I love this party!!!!!💀💀', 'Aint no party like this!!!', "Hi", "Do i know you?", "Ok", "Yon"]
     function createSimpleDialogue(idx: number) {
         const simpleDialogue = NpcDialogue(context); // properly componentized
         simpleDialogue.onDialogueStarted(() => {
@@ -141,7 +143,8 @@ export function testMap(context: Context) {
     npc2.setNpcDialogue(createSimpleDialogue(1))
     npc3.setNpcDialogue(createSimpleDialogue(2))
     npc4.setNpcDialogue(createSimpleDialogue(3))
-    npc5.setNpcDialogue(createSimpleDialogue(4))
+
+    npc5.setNpcDialogue(vampireDialogue(context))
 
     npc1.create()
     npc2.create()

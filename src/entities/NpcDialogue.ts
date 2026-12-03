@@ -6,7 +6,7 @@ import { createNPC } from "./npc";
 
 type NpcResponse = ReturnType<typeof Response>;
 type Callback = () => void;
-type BooleanCallback = () => boolean;
+type BooleanCallback = (() => Promise<boolean>) | (() => boolean);
 export function Response(line: string) {
     return { 
         line,
@@ -20,7 +20,7 @@ export function Response(line: string) {
 
 export interface NpcDialogueComp extends Comp {
     onDialogueStarted(callback: Callback): void,
-    questionPlayer(...choices: NpcResponse[]): void,
+    questionPlayer(...choices: (NpcResponse | undefined)[]): void,
     getLogger(): Logger,
     isInDialogue: () => boolean,
 }
@@ -42,8 +42,9 @@ export function NpcDialogue(
         isInDialogue() {
             return isInDialogue;
         },
-        questionPlayer(...choices: NpcResponse[]) {
+        questionPlayer(...choicesPrefiltered: (NpcResponse | undefined)[]) {
             let objs = []
+            const choices = choicesPrefiltered.filter((v) => v !== undefined)
             for(let idx = 0; idx < choices.length; idx++) {
                 const choice = choices[idx]
                 let obj = game.add([
@@ -72,13 +73,13 @@ export function NpcDialogue(
                     game.tween(obj.color, game.rgb(125,125,125), 0.25, (v) => obj.color = v)
                 })
                 obj.pos = game.vec2(game.width()-obj.width/2, game.height()-(70*(idx+1)))
-                obj.onClick(() => {
-                    const finishDialogue = choice._actionOnChoosen?.()
+                obj.onClick(async () => {
+                    objs.forEach((o) => o.destroy())
+                    const finishDialogue = await choice._actionOnChoosen?.()
                     if(finishDialogue || finishDialogue === undefined) { 
                         ctx.player.untag("In_Dialogue");
                         isInDialogue = false;
                     }
-                    objs.forEach((o) => o.destroy())
                 })
             }
         },
