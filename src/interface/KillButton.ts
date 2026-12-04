@@ -25,10 +25,13 @@ export function KillButton(context: Context) {
     const npcHovered = context.map.get("NPC") as Npc[];
 
     function onHovered(npc: Npc) {
-        context.keyHints.enableHint("Kill_Knife");
-        npcsHovered.add(npc)
-        update()
-        npc.tag("Focused")
+        npc.onHoverUpdate(() => {
+            if(npc.pos.dist(player.pos) > 80) return;
+            context.keyHints.enableHint("Kill_Knife");
+            npcsHovered.add(npc)
+            update()
+            npc.tag("Focused")
+        })
     }
 
     npcHovered.forEach((n) => {

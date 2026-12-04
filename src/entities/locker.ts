@@ -38,7 +38,7 @@ export const createLocker = (ctx: Context, pos: any) => {
             return;
         }
 
-        if (locker.pos.dist(ctx.player.pos) <= USE_RANGE) {
+        if (locker.pos.dist(ctx.player.pos) <= USE_RANGE && locker.isHovering()) {
             playerInLocker = true;
             ctx.player.hidden = true;
             game.setCamPos(pos.x+16, pos.y+32);
