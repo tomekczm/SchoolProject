@@ -38,7 +38,7 @@ export const wine: Item = {
         });
 
         ctx.keyHints.enableHint("Drop");
-        dropKeyHandler = game.onKeyDown("backspace", () => {
+        dropKeyHandler = game.onKeyDown("g", () => {
             if (!isEquipped || ctx.player.hidden) return;
             const dropPosition = game.vec2(ctx.player.pos.x, ctx.player.pos.y);
             ctx.inventory.dropEquipped();

@@ -10,31 +10,31 @@ type HintNames = "Kill_Knife" | "Talk_Npc" | "Drop" | "Grab" | "Exit" | "Use" | 
 
 const KeyHints: Record<HintNames, KeyHint> = {
     "Kill_Knife": {
-        icon_idx: 0,
+        icon_idx: 2,
         text: "Kill"
     },
     "Talk_Npc": {
-        icon_idx: 1,
+        icon_idx: 0,
         text: "Talk",
     },
     "Grab": {
-        icon_idx: 1,
+        icon_idx: 2,
         text: "Grab",
     },
     "Drop": {
-        icon_idx: 2,
+        icon_idx: 1,
         text: "Drop",
     },
     "Exit": {
-        icon_idx: 3,
+        icon_idx: 0,
         text: "Exit"
     },
     "Use": {
-        icon_idx: 4,
+        icon_idx: 3,
         text: "Use"
     },
     "Place": {
-        icon_idx: 5,
+        icon_idx: 0,
         text: "Place"
     }
 }
@@ -66,8 +66,11 @@ export function createKeyhintsHandler(ctx: Context) {
         ])
 
         newInstance.add([
-            game.rect(32,32),
-            game.pos(-32 - 10, 0)
+            game.scale(1.5),
+            game.pos(-32 - 25, 0),
+            game.sprite("KeyhintIcons", {
+                frame: hint.icon_idx
+            })
         ])
         
         map.set(name, newInstance);

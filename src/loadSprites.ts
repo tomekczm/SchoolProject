@@ -40,6 +40,9 @@ export async function loadSprites(game: KAPLAYCtx) {
         loadSpriteAsync(game, "Table", "sprites/table.png"),
         loadSpriteAsync(game, "Wine_Entity", "sprites/wine-entity.png", { sliceX: 3 }),
         loadSpriteAsync(game, "KILL_BACKGROUND", "sprites/KILL_BACKGROUND.png"),
+        loadSpriteAsync(game, "KeyhintIcons", "sprites/KeyhintIcons.png", {
+            sliceX: 4
+        }),
         loadSpriteAsync(game, "KILL_TEXT", "sprites/BUTTON_TEXTS.png", {
             sliceX: 6
         })

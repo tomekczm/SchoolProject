@@ -16,7 +16,7 @@ export const knife: Item = {
         let isEquipped = true;
         ctx.keyHints.enableHint("Drop");
 
-        const keyDownHandler = ctx.game.onKeyDown("backspace", () => {
+        const keyDownHandler = ctx.game.onKeyDown("g", () => {
             if(!isEquipped || ctx.player.hidden) return;
             const dropPosition = ctx.game.vec2(ctx.player.pos.x, ctx.player.pos.y);
             ctx.inventory.dropEquipped();
