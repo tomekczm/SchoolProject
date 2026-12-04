@@ -11,6 +11,7 @@ import { poison } from "../items/Poison";
 import { createKeyhintsHandler } from "./KeyHints";
 import { NpcDialogue, Response } from "../entities/NpcDialogue";
 import { vampireDialogue } from "../entities/VampireDialogue";
+import { NpcDefaultBehaviour } from "../entities/NpcDefaultBehaviour";
 
 export function testMap(context: Context) {
     const {game} = context;
@@ -90,35 +91,44 @@ export function testMap(context: Context) {
     //wine.create(context, new game.Vec2(300, 200));
     poison.create(context, new game.Vec2(700, 300));
     const npc3 = createNPC(context);
-    npc3.setPoints([
-        new game.Vec2(200, 280),
-        new game.Vec2(79, 375)
-    ])
-    npc3.setOutfitToRandom()
-    npc3.setTarget(false)
-    npc3.setType("Stander")
-    npc3.setReaction("Runner")
+    npc3.setNpcBehaviour(
+        NpcDefaultBehaviour(context)
+            .setPoints([
+                new game.Vec2(200, 280),
+                new game.Vec2(79, 375)
+            ])
+            .setType("Stander")
+            .setReaction("Runner")
+            .build()
+    )
 
     const npc4 = createNPC(context);
-    npc4.setPoints([
-        new game.Vec2(237, 149),
-        new game.Vec2(871, 149),
-    ])
+
+    npc4.setNpcBehaviour(
+        NpcDefaultBehaviour(context)
+            .setPoints([
+                new game.Vec2(237, 149),
+                new game.Vec2(871, 149),
+            ])
+            .setType("Drinker")
+            .setReaction("Runner")
+            .build()
+    )
     npc4.setOutfitToRandom()
-    npc4.setTarget(false)
-    npc4.setType("Drinker")
-    npc4.setReaction("Runner")
     //npc4.create()
 
     const npc5 = createNPC(context);
-    npc5.setPoints([
-        new game.Vec2(99, 283),
-        new game.Vec2(299, 283),
-    ])
-    //npc5.setOutfitToRandom()
-    npc5.setTarget(true)
-    npc5.setType("Stander")
-    npc5.setReaction("Runner")
+    npc5.setIsTarget(true)
+    npc5.setNpcBehaviour(
+        NpcDefaultBehaviour(context)
+            .setPoints([
+                new game.Vec2(99, 283),
+                new game.Vec2(299, 283),
+            ])
+            .setType("Stander")
+            .setReaction("Runner")
+            .build()
+    )
     npc5.setSprite("NPC_anim_vampire");
 
 
