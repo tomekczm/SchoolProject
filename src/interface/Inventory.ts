@@ -120,7 +120,6 @@ export async function Inventory(ctx: Context) {
         slots[equippedSlot].frame = 0;
         items[equippedSlot]?.onUnequip(ctx);
     }
-    addItem(wine)
     return {
         setSlot,
         consume,

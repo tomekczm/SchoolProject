@@ -177,3 +177,73 @@ export function testMap(context: Context) {
 
     return map;
 }
+
+
+export function EpsteinIsland(context: Context) { 
+    const { game } = context;
+    game.setBackground(
+        game.color(0, 0, 0).color
+    );
+
+    const map = game.addLevel([
+        "=========",
+        "=       =",
+        "=       =",
+        "=       =",
+        "=       =",
+        "=       =                       ============",
+        "=       =                       =          =",
+        "=       =                       =          =",
+        "=       =                       =          =",
+        "=       =========================          =",
+        "=                                          =",
+        "=                                          =",
+        "=                                          =",
+        "=                                          =",
+        "================================           =",
+                                       "=           =",
+                                       "=           =",
+                                       "=           =",
+                                       "=           =",
+                                       "=           =",
+                                       "=           =",
+                             "===========           =",
+                             "=                     =",
+                             "=                     =",
+                             "=                     =",
+                             "===========           =",
+                                       "=           =",
+                                       "=           =",
+                                       "=           =",
+                                       "=           =",
+                                       "=           =",
+                                       "            =",
+                                       "=           =",
+                                       "=           =====================",
+                                       "=                               =",
+                                       "=                               =",
+                                       "=                               =",  
+                                       "=================================",
+    ], {
+        tileHeight: 32,
+        tileWidth: 32,
+
+        tiles: {
+            " ": () => [
+                game.z(-100),
+                game.sprite("Wooden_Planks"),
+            ],
+            "=": () => [
+                game.sprite("Wall"),
+                game.area(),
+                game.body({ isStatic: true }),
+                game.tile({ isObstacle: true }),
+                game.z(4),
+                "Wall"
+            ]
+        }
+    });
+    context.map = map;
+    context.player = addPlayer(context);
+    context.keyHints = createKeyhintsHandler(context);
+}

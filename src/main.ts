@@ -1,6 +1,6 @@
 import kaplay, { AnchorComp, AreaComp, GameObj, KAPLAYCtx, LevelComp, PosComp, RotateComp, SpriteComp, ZComp } from "kaplay";
 import { addPlayer } from "./entities/player";
-import { testMap } from "./interface/map";
+import { EpsteinIsland, testMap } from "./interface/map";
 import { Inventory } from "./interface/Inventory";
 import { loadSprites } from "./loadSprites";
 import { createNPC } from "./entities/npc";
@@ -39,15 +39,15 @@ game.scene("menu", () => {
         game.color(255, 255, 255),
     ]);
     game.onKeyPress("space", () => {
-        game.go("testMapScene");
+        game.go("Map1");
     });
 });
-game.scene("testMapScene", async () => {
-    context.map = testMap(context);
+game.scene("Map1", async () => {
+    EpsteinIsland(context);
 
     context.logger = addLogger(context)
     context.inventory = await Inventory(context);
 });
 
-game.go("testMapScene"); // Change to menu for menu scene when implemented
+game.go("Map1"); // Change to menu for menu scene when implemented
 
