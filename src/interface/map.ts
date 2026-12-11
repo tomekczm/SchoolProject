@@ -12,13 +12,13 @@ import { createKeyhintsHandler } from "./KeyHints";
 import { NpcDialogue, Response } from "../entities/NpcDialogue";
 import { vampireDialogue } from "../entities/VampireDialogue";
 import { NpcDefaultBehaviour } from "../entities/NpcDefaultBehaviour";
+import { NpcVampireBehaviour } from "../entities/NpcBehaviourVampire";
 
 export function testMap(context: Context) {
-    const {game} = context;
-    //game.add([game.pos(0, 0), game.rect(game.width(), game.height()), game.color(255, 255, 255), game.layer("backgroud"), game.fixed(), "Background"]);
+    const { game } = context;
     game.setBackground(
-        game.color(0,0,0).color
-    )
+        game.color(0, 0, 0).color
+    );
 
     const map = game.addLevel([
         "=====================================",
@@ -42,11 +42,10 @@ export function testMap(context: Context) {
         "=                                   =",
         "=                                   =",
         "=====================================",
-
     ], {
         tileHeight: 32,
         tileWidth: 32,
-        
+
         tiles: {
             " ": () => [
                 game.z(-100),
@@ -61,36 +60,47 @@ export function testMap(context: Context) {
                 "Wall"
             ]
         }
-    })
-    context.map = map
-    context.player = addPlayer(context)
-    context.keyHints = createKeyhintsHandler(context)
-    //context.keyHints.enableHint("Kill_Knife")
-    //context.keyHints.enableHint("Talk_Npc")
+    });
+    context.map = map;
+    context.player = addPlayer(context);
+    context.keyHints = createKeyhintsHandler(context);
+
     const npc1 = createNPC(context);
-    npc1.setPoints([
-            new game.Vec2(80, 200),
-            new game.Vec2(300, 200),
-            new game.Vec2(300, 80),
-            new game.Vec2(80, 80),
-    ])
-    npc1.setOutfitToRandom()
+    npc1.setSpawnLocation(new game.Vec2(80, 200));
+    npc1.setNpcBehaviour(
+        NpcDefaultBehaviour(context)
+            .setPoints([
+                new game.Vec2(80, 200),
+                new game.Vec2(300, 200),
+                new game.Vec2(300, 80),
+                new game.Vec2(80, 80),
+            ])
+            .build()
+    );
+    npc1.setOutfitToRandom();
 
     const npc2 = createNPC(context);
-    npc2.setPoints([
-        new game.Vec2(500, 200),
-        new game.Vec2(800, 200),
-        new game.Vec2(800, 80),
-        new game.Vec2(500, 80),
-    ])
-    npc2.setOutfitToRandom()
-    npc2.setTarget(false)
-    npc2.setType("Walker")
+    npc2.setSpawnLocation(new game.Vec2(500, 200));
+    npc2.setNpcBehaviour(
+        NpcDefaultBehaviour(context)
+            .setPoints([
+                new game.Vec2(500, 200),
+                new game.Vec2(800, 200),
+                new game.Vec2(800, 80),
+                new game.Vec2(500, 80),
+            ])
+            .setType("Walker")
+            .build()
+    );
+    npc2.setOutfitToRandom();
+    npc2.setIsTarget(false);
 
     knife.create(context, new game.Vec2(200, 200));
     //wine.create(context, new game.Vec2(300, 200));
     poison.create(context, new game.Vec2(700, 300));
+
     const npc3 = createNPC(context);
+    npc3.setSpawnLocation(new game.Vec2(200, 280));
     npc3.setNpcBehaviour(
         NpcDefaultBehaviour(context)
             .setPoints([
@@ -100,10 +110,10 @@ export function testMap(context: Context) {
             .setType("Stander")
             .setReaction("Runner")
             .build()
-    )
+    );
 
     const npc4 = createNPC(context);
-
+    npc4.setSpawnLocation(new game.Vec2(237, 149));
     npc4.setNpcBehaviour(
         NpcDefaultBehaviour(context)
             .setPoints([
@@ -113,12 +123,14 @@ export function testMap(context: Context) {
             .setType("Drinker")
             .setReaction("Runner")
             .build()
-    )
-    npc4.setOutfitToRandom()
-    //npc4.create()
+    );
+    npc4.setOutfitToRandom();
 
     const npc5 = createNPC(context);
-    npc5.setIsTarget(true)
+    npc5.setSpawnLocation(new game.Vec2(99, 283));
+    npc5.setIsTarget(true);
+
+    /*
     npc5.setNpcBehaviour(
         NpcDefaultBehaviour(context)
             .setPoints([
@@ -128,41 +140,40 @@ export function testMap(context: Context) {
             .setType("Stander")
             .setReaction("Runner")
             .build()
+    );
+     */
+    npc5.setNpcBehaviour(
+      NpcVampireBehaviour(context)
     )
     npc5.setSprite("NPC_anim_vampire");
-
 
     createLocker(context, new game.Vec2(50, 300));
     createTable(context, new game.Vec2(600, 300), true);
 
-
-    const dialogues = ['鸿池东飞. 组算', 'I love this party!!!!!💀💀', 'Aint no party like this!!!', "Hi", "Do i know you?", "Ok", "Yon"]
+    const dialogues = ['鸿池东飞. 组算', 'I love this party!!!!!💀💀', 'Aint no party like this!!!', "Hi", "Do i know you?", "Ok", "Yon"];
     function createSimpleDialogue(idx: number) {
-        const simpleDialogue = NpcDialogue(context); // properly componentized
+        const simpleDialogue = NpcDialogue(context);
         simpleDialogue.onDialogueStarted(() => {
-            game.debug.log("aa")
-            simpleDialogue.getLogger().Log(dialogues[idx])
+            game.debug.log("aa");
+            simpleDialogue.getLogger().Log(dialogues[idx]);
             simpleDialogue.questionPlayer(
                 Response("*End conversation*")
-            )
-        })
+            );
+        });
         return simpleDialogue;
     }
 
-    npc1.setNpcDialogue(createSimpleDialogue(0))
-    npc2.setNpcDialogue(createSimpleDialogue(1))
-    npc3.setNpcDialogue(createSimpleDialogue(2))
-    npc4.setNpcDialogue(createSimpleDialogue(3))
+    npc1.setNpcDialogue(createSimpleDialogue(0));
+    npc2.setNpcDialogue(createSimpleDialogue(1));
+    npc3.setNpcDialogue(createSimpleDialogue(2));
+    npc4.setNpcDialogue(createSimpleDialogue(3));
+    npc5.setNpcDialogue(vampireDialogue(context));
 
-    npc5.setNpcDialogue(vampireDialogue(context))
+    npc1.create();
+    npc2.create();
+    npc3.create();
+    npc4.create();
+    npc5.create();
 
-    npc1.create()
-    npc2.create()
-    npc3.create()
-    npc4.create()
-    npc5.create()
-
-    return map
-
-
+    return map;
 }

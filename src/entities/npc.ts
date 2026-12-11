@@ -1,7 +1,7 @@
 // Odpowiedzialna za npc.ts = Elżbieta Bezulska
 // jezeli jest cos w type script to tomek to robil yoyoyo
 
-import { Comp, Game, GameObj, KAPLAYCtx, PosComp, SpriteComp, Vec2 } from "kaplay";
+import { AgentComp, AreaComp, ColorComp, Comp, Game, GameObj, KAPLAYCtx, PosComp, SpriteComp, TimerComp, Vec2 } from "kaplay";
 import { createBloodPool } from "../effects/BloodPool";
 import { createBloodSplatter } from "../effects/BloodSplatter";
 import { spawnDeadNpc } from "./deadNpc";
@@ -15,6 +15,16 @@ export type NpcOutfit = (string | null)[];
 export type NpcType = "Walker" | "Stander" | "Drinker";
 
 export const alreadyCreatedOutfits: NpcOutfit[] = [];
+export type NpcGameObj = GameObj<
+  | NpcDialogueComp
+  | AreaComp
+  | NpcBehaviourComp
+  | SpriteComp
+  | TimerComp
+  | AgentComp
+  | PosComp
+  | ColorComp
+>;
 
 export const ACCESSORIUMS = [
     ["beanie"],
@@ -39,7 +49,7 @@ export function createNPC(context: Context) {
 
 
     let customNpcDialogueComponent: undefined | NpcDialogueComp;
-    let behaviourNpcComponent: undefined | NpcBehaviourComp;
+    let behaviourNpcComponent: undefined | Comp;
     const { game } = context
     let outfit: (string | null)[] = [];
 
@@ -84,7 +94,7 @@ export function createNPC(context: Context) {
         isTarget = newIsTarget;
     }
 
-    function setNpcBehaviour(newNpcBehaviourComp: NpcBehaviourComp) {
+    function setNpcBehaviour(newNpcBehaviourComp: Comp) {
         behaviourNpcComponent = newNpcBehaviourComp;
     }
 
@@ -119,7 +129,7 @@ export function createNPC(context: Context) {
             }),
             "NonUI",
             "NPC",
-        ])
+        ]) as NpcGameObj
 
         npc.onHover(() => context.player.trigger("NpcHovered", npc))
         npc.onHoverEnd(() => context.player.trigger("NpcHoveredEnd", npc))
