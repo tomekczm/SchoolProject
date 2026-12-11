@@ -1,0 +1,456 @@
+{
+    "name": "ROOT",
+    "type": "dir",
+    "fullPath": "",
+    "fileNumber": 48,
+    "lines": 2190,
+    "characters": 79024,
+    "childrens": [
+        {
+            "name": "public",
+            "type": "dir",
+            "fullPath": "/public",
+            "fileNumber": 14,
+            "lines": 31,
+            "characters": 10448,
+            "childrens": [
+                {
+                    "name": "examples",
+                    "type": "dir",
+                    "fullPath": "/public/examples",
+                    "fileNumber": 4,
+                    "lines": 0,
+                    "characters": 0,
+                    "childrens": [
+                        {
+                            "name": "fonts",
+                            "type": "dir",
+                            "fullPath": "/public/examples/fonts",
+                            "fileNumber": 0,
+                            "lines": 0,
+                            "characters": 0,
+                            "childrens": []
+                        },
+                        {
+                            "name": "shaders",
+                            "type": "dir",
+                            "fullPath": "/public/examples/shaders",
+                            "fileNumber": 0,
+                            "lines": 0,
+                            "characters": 0,
+                            "childrens": []
+                        },
+                        {
+                            "name": "sounds",
+                            "type": "dir",
+                            "fullPath": "/public/examples/sounds",
+                            "fileNumber": 0,
+                            "lines": 0,
+                            "characters": 0,
+                            "childrens": []
+                        },
+                        {
+                            "name": "sprites",
+                            "type": "dir",
+                            "fullPath": "/public/examples/sprites",
+                            "fileNumber": 0,
+                            "lines": 0,
+                            "characters": 0,
+                            "childrens": []
+                        }
+                    ]
+                },
+                {
+                    "name": "shaders",
+                    "type": "dir",
+                    "fullPath": "/public/shaders",
+                    "fileNumber": 1,
+                    "lines": 22,
+                    "characters": 605,
+                    "childrens": [
+                        {
+                            "name": "Grayscale.frag",
+                            "type": "file",
+                            "fullPath": "/public/shaders/Grayscale.frag",
+                            "lines": 22,
+                            "characters": 605
+                        }
+                    ]
+                },
+                {
+                    "name": "sprites",
+                    "type": "dir",
+                    "fullPath": "/public/sprites",
+                    "fileNumber": 9,
+                    "lines": 9,
+                    "characters": 9843,
+                    "childrens": [
+                        {
+                            "name": "BUTTON_TEXTS.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/BUTTON_TEXTS.ase",
+                            "lines": 1,
+                            "characters": 2736
+                        },
+                        {
+                            "name": "keyhintIcons.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/keyhintIcons.ase",
+                            "lines": 1,
+                            "characters": 868
+                        },
+                        {
+                            "name": "KILL_BACKGROUND.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/KILL_BACKGROUND.ase",
+                            "lines": 1,
+                            "characters": 1277
+                        },
+                        {
+                            "name": "KNIFE_ICON-highlighted.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/KNIFE_ICON-highlighted.ase",
+                            "lines": 1,
+                            "characters": 1086
+                        },
+                        {
+                            "name": "locker-sheet.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/locker-sheet.ase",
+                            "lines": 1,
+                            "characters": 830
+                        },
+                        {
+                            "name": "poison-sheet.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/poison-sheet.ase",
+                            "lines": 1,
+                            "characters": 862
+                        },
+                        {
+                            "name": "table.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/table.ase",
+                            "lines": 1,
+                            "characters": 684
+                        },
+                        {
+                            "name": "wine-entity.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/wine-entity.ase",
+                            "lines": 1,
+                            "characters": 587
+                        },
+                        {
+                            "name": "Wooden_planks.ase",
+                            "type": "file",
+                            "fullPath": "/public/sprites/Wooden_planks.ase",
+                            "lines": 1,
+                            "characters": 913
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "src",
+            "type": "dir",
+            "fullPath": "/src",
+            "fileNumber": 29,
+            "lines": 2089,
+            "characters": 66342,
+            "childrens": [
+                {
+                    "name": "effects",
+                    "type": "dir",
+                    "fullPath": "/src/effects",
+                    "fileNumber": 5,
+                    "lines": 139,
+                    "characters": 4136,
+                    "childrens": [
+                        {
+                            "name": "BloodPool.ts",
+                            "type": "file",
+                            "fullPath": "/src/effects/BloodPool.ts",
+                            "lines": 37,
+                            "characters": 1029
+                        },
+                        {
+                            "name": "BloodSplatter.ts",
+                            "type": "file",
+                            "fullPath": "/src/effects/BloodSplatter.ts",
+                            "lines": 30,
+                            "characters": 851
+                        },
+                        {
+                            "name": "ScreenShake.ts",
+                            "type": "file",
+                            "fullPath": "/src/effects/ScreenShake.ts",
+                            "lines": 18,
+                            "characters": 611
+                        },
+                        {
+                            "name": "UIHover.ts",
+                            "type": "file",
+                            "fullPath": "/src/effects/UIHover.ts",
+                            "lines": 30,
+                            "characters": 1050
+                        },
+                        {
+                            "name": "UIShake.ts",
+                            "type": "file",
+                            "fullPath": "/src/effects/UIShake.ts",
+                            "lines": 24,
+                            "characters": 595
+                        }
+                    ]
+                },
+                {
+                    "name": "entities",
+                    "type": "dir",
+                    "fullPath": "/src/entities",
+                    "fileNumber": 9,
+                    "lines": 1012,
+                    "characters": 32668,
+                    "childrens": [
+                        {
+                            "name": "deadNpc.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/deadNpc.ts",
+                            "lines": 22,
+                            "characters": 559
+                        },
+                        {
+                            "name": "locker.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/locker.ts",
+                            "lines": 52,
+                            "characters": 1459
+                        },
+                        {
+                            "name": "npc.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/npc.ts",
+                            "lines": 457,
+                            "characters": 14200
+                        },
+                        {
+                            "name": "NpcDialogue.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/NpcDialogue.ts",
+                            "lines": 134,
+                            "characters": 4676
+                        },
+                        {
+                            "name": "player.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/player.ts",
+                            "lines": 90,
+                            "characters": 2765
+                        },
+                        {
+                            "name": "police.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/police.ts",
+                            "lines": 0,
+                            "characters": 0
+                        },
+                        {
+                            "name": "table.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/table.ts",
+                            "lines": 112,
+                            "characters": 3352
+                        },
+                        {
+                            "name": "target.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/target.ts",
+                            "lines": 53,
+                            "characters": 1593
+                        },
+                        {
+                            "name": "VampireDialogue.ts",
+                            "type": "file",
+                            "fullPath": "/src/entities/VampireDialogue.ts",
+                            "lines": 92,
+                            "characters": 4064
+                        }
+                    ]
+                },
+                {
+                    "name": "events",
+                    "type": "dir",
+                    "fullPath": "/src/events",
+                    "fileNumber": 0,
+                    "lines": 0,
+                    "characters": 0,
+                    "childrens": []
+                },
+                {
+                    "name": "Functions",
+                    "type": "dir",
+                    "fullPath": "/src/Functions",
+                    "fileNumber": 1,
+                    "lines": 1,
+                    "characters": 18,
+                    "childrens": [
+                        {
+                            "name": "walking.ts",
+                            "type": "file",
+                            "fullPath": "/src/Functions/walking.ts",
+                            "lines": 1,
+                            "characters": 18
+                        }
+                    ]
+                },
+                {
+                    "name": "interface",
+                    "type": "dir",
+                    "fullPath": "/src/interface",
+                    "fileNumber": 7,
+                    "lines": 605,
+                    "characters": 17769,
+                    "childrens": [
+                        {
+                            "name": "InterfaceButton.ts",
+                            "type": "file",
+                            "fullPath": "/src/interface/InterfaceButton.ts",
+                            "lines": 56,
+                            "characters": 1531
+                        },
+                        {
+                            "name": "Inventory.ts",
+                            "type": "file",
+                            "fullPath": "/src/interface/Inventory.ts",
+                            "lines": 132,
+                            "characters": 4181
+                        },
+                        {
+                            "name": "KeyHints.ts",
+                            "type": "file",
+                            "fullPath": "/src/interface/KeyHints.ts",
+                            "lines": 108,
+                            "characters": 2524
+                        },
+                        {
+                            "name": "KillButton.ts",
+                            "type": "file",
+                            "fullPath": "/src/interface/KillButton.ts",
+                            "lines": 76,
+                            "characters": 2164
+                        },
+                        {
+                            "name": "Log.ts",
+                            "type": "file",
+                            "fullPath": "/src/interface/Log.ts",
+                            "lines": 75,
+                            "characters": 2077
+                        },
+                        {
+                            "name": "map.ts",
+                            "type": "file",
+                            "fullPath": "/src/interface/map.ts",
+                            "lines": 158,
+                            "characters": 5292
+                        },
+                        {
+                            "name": "time.js",
+                            "type": "file",
+                            "fullPath": "/src/interface/time.js",
+                            "lines": 0,
+                            "characters": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "items",
+                    "type": "dir",
+                    "fullPath": "/src/items",
+                    "fileNumber": 4,
+                    "lines": 221,
+                    "characters": 7571,
+                    "childrens": [
+                        {
+                            "name": "Item.ts",
+                            "type": "file",
+                            "fullPath": "/src/items/Item.ts",
+                            "lines": 49,
+                            "characters": 1720
+                        },
+                        {
+                            "name": "Knife.ts",
+                            "type": "file",
+                            "fullPath": "/src/items/Knife.ts",
+                            "lines": 44,
+                            "characters": 1386
+                        },
+                        {
+                            "name": "Poison.ts",
+                            "type": "file",
+                            "fullPath": "/src/items/Poison.ts",
+                            "lines": 71,
+                            "characters": 2344
+                        },
+                        {
+                            "name": "Vine.ts",
+                            "type": "file",
+                            "fullPath": "/src/items/Vine.ts",
+                            "lines": 57,
+                            "characters": 2121
+                        }
+                    ]
+                },
+                {
+                    "name": "loadSprites.ts",
+                    "type": "file",
+                    "fullPath": "/src/loadSprites.ts",
+                    "lines": 57,
+                    "characters": 2540
+                },
+                {
+                    "name": "main.ts",
+                    "type": "file",
+                    "fullPath": "/src/main.ts",
+                    "lines": 54,
+                    "characters": 1640
+                }
+            ]
+        },
+        {
+            "name": ".gitignore",
+            "type": "file",
+            "fullPath": "/.gitignore",
+            "lines": 5,
+            "characters": 49
+        },
+        {
+            "name": "index.html",
+            "type": "file",
+            "fullPath": "/index.html",
+            "lines": 9,
+            "characters": 165
+        },
+        {
+            "name": "jshfsjd",
+            "type": "file",
+            "fullPath": "/jshfsjd",
+            "lines": 2,
+            "characters": 10
+        },
+        {
+            "name": "README.md",
+            "type": "file",
+            "fullPath": "/README.md",
+            "lines": 1,
+            "characters": 467
+        },
+        {
+            "name": "vite.config.js",
+            "type": "file",
+            "fullPath": "/vite.config.js",
+            "lines": 53,
+            "characters": 1543
+        }
+    ]
+}
